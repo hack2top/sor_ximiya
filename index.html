@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6ef">
+  <meta name="description" content="Учебный проект о выявлении ионных соединений в воде и почве и способах очистки окружающей среды.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Ионы под контролем — вода и почва">
+  <meta property="og:description" content="Учебный проект о выявлении ионных соединений в воде и почве и способах очистки окружающей среды.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <title>Ионы под контролем — вода и почва</title>
+  <style>
+    :root {
+      --ink: #18352e; --muted: #5d7169; --paper: #f4f6ef; --white: #fffefa;
+      --green: #28634f; --lime: #c8e46b; --blue: #dceff0; --line: #dce4d8;
+      --shadow: 0 18px 55px rgba(24, 53, 46, .09); --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { padding: 19px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; background: var(--green); color: white; border-radius: 13px; font-size: 20px; }
+    nav { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
+    nav a { text-decoration: none; } nav a:hover { color: var(--green); }
+    .hero { position: relative; overflow: hidden; margin: 18px auto 72px; padding: clamp(34px, 7vw, 78px); background: var(--green); color: white; border-radius: 30px; box-shadow: var(--shadow); }
+    .hero::after { content: ""; position: absolute; width: 370px; height: 370px; border-radius: 50%; right: -70px; top: -90px; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 0 0 36px rgba(255,255,255,.04), 0 0 0 75px rgba(255,255,255,.035); }
+    .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 800; color: var(--lime); }
+    h1 { max-width: 780px; margin: 18px 0; font-size: clamp(38px, 6.3vw, 72px); line-height: 1.02; letter-spacing: -.055em; }
+    .hero p { max-width: 650px; margin: 0; color: #e0eee7; font-size: clamp(17px, 2vw, 20px); }
+    .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 800; text-decoration: none; }
+    .hero-note { color: #d9e7df; font-size: 13px; }
+    section { margin: 0 auto 78px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 24px; }
+    .section-head h2 { margin: 5px 0 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -.04em; }
+    .section-head p { max-width: 470px; margin: 0; color: var(--muted); }
+    .tag { color: var(--green); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .grid { display: grid; gap: 16px; }
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .card { padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .number { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; background: #eaf1d8; color: var(--green); font-weight: 900; }
+    .card h3 { margin: 18px 0 8px; font-size: 19px; letter-spacing: -.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .lab { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: var(--white); border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .lab-copy { padding: clamp(25px, 5vw, 50px); }
+    .lab-copy h2 { margin: 8px 0 15px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.04em; line-height: 1.08; }
+    .lab-copy p { color: var(--muted); }
+    .lab-widget { padding: clamp(25px, 5vw, 50px); background: var(--blue); display: flex; flex-direction: column; justify-content: center; }
+    label { display: block; margin-bottom: 9px; font-weight: 800; }
+    .field-row { display: flex; gap: 10px; }
+    input, select { min-width: 0; width: 100%; padding: 13px 14px; border: 1px solid #b6cfce; border-radius: 12px; background: white; color: var(--ink); font: inherit; }
+    input:focus, select:focus, a:focus-visible { outline: 3px solid #8cae43; outline-offset: 3px; }
+    .unit { display: grid; place-items: center; padding: 0 13px; background: white; border: 1px solid #b6cfce; border-radius: 12px; color: var(--muted); }
+    .result { margin-top: 20px; padding: 17px; border-radius: 15px; background: white; border-left: 5px solid var(--green); }
+    .result strong { display: block; margin-bottom: 4px; }
+    .result p { margin: 0; color: var(--muted); font-size: 14px; }
+    .hint { margin: 12px 0 0; font-size: 12px; color: #496660; }
+    .methods { grid-template-columns: repeat(3, 1fr); }
+    .method { min-height: 220px; position: relative; overflow: hidden; }
+    .method .icon { font-size: 27px; }
+    .method small { display: inline-block; margin-top: 14px; padding: 5px 9px; border-radius: 999px; background: #eef3df; color: var(--green); font-weight: 800; }
+    .note { display: grid; grid-template-columns: 42px 1fr; gap: 15px; padding: 22px; background: #e9eddd; border-radius: 18px; color: #455b48; }
+    .note .icon { font-size: 24px; }
+    .note p { margin: 0; }
+    .proposal { padding: clamp(26px, 5vw, 48px); background: #e0eff0; border-radius: 28px; }
+    .proposal h2 { margin: 5px 0 22px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.04em; }
+    .proposal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .proposal-item { padding: 18px; background: rgba(255,255,255,.7); border-radius: 15px; }
+    .proposal-item b { display: block; margin-bottom: 5px; }
+    .proposal-item span { color: var(--muted); font-size: 14px; }
+    footer { padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) { .steps { grid-template-columns: repeat(2, 1fr); } .methods { grid-template-columns: 1fr; } .method { min-height: 0; } .section-head { display: block; } .section-head p { margin-top: 10px; } }
+    @media (max-width: 620px) { .wrap { width: min(100% - 28px, 1120px); } nav { gap: 12px; font-size: 12px; } nav a:nth-child(2) { display: none; } .hero { margin-top: 8px; border-radius: 23px; } .lab { grid-template-columns: 1fr; } .proposal-grid { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Ионы под контролем — на главную"><span class="brand-mark">≈</span><span>ЭКО·ЛАБ</span></a>
+    <nav aria-label="Навигация"><a href="#method">Метод</a><a href="#check">Проверить пробу</a><a href="#clean">Очистка</a></nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" id="top">
+        <div class="eyebrow">Идея экологического исследования</div>
+        <h1>Ионы под контролем</h1>
+        <p>Как находить растворённые соли в воде и почве и выбирать способ очистки, который подходит именно для этой загрязнённой среды.</p>
+        <div class="hero-actions"><a class="button" href="#method">Изучить подход <span aria-hidden="true">&nbsp;↘</span></a><span class="hero-note">Учебный проект · химия и экология</span></div>
+      </section>
+
+      <section id="method">
+        <div class="section-head"><div><div class="tag">01 / Исследование</div><h2>От пробы к решению</h2></div><p>Большинство солей распадаются в воде на заряженные частицы — ионы. Их присутствие можно оценить, а затем уточнить лабораторными методами.</p></div>
+        <div class="grid steps">
+          <article class="card"><div class="number">1</div><h3>Собрать пробы</h3><p>Отобрать воду и почву в нескольких точках, подписать место и дату. Для почвы готовят водную вытяжку.</p></article>
+          <article class="card"><div class="number">2</div><h3>Измерить свойства</h3><p>Проверить электропроводность и pH. Растворённые ионы проводят ток, поэтому рост проводимости может указывать на избыток солей.</p></article>
+          <article class="card"><div class="number">3</div><h3>Уточнить состав</h3><p>Сравнить результаты с контрольной пробой и определить конкретные ионы лабораторными тестами или анализатором.</p></article>
+          <article class="card"><div class="number">4</div><h3>Подобрать очистку</h3><p>Выбрать технологию по типу загрязнителя, концентрации и объёму, затем повторить измерения после обработки.</p></article>
+        </div>
+      </section>
+
+      <section class="lab" id="check">
+        <div class="lab-copy"><div class="tag">Интерактивная модель</div><h2>Оцените электропроводность</h2><p>Введите значение прибора, чтобы увидеть ориентировочную оценку. Это демонстрация принципа, а не лабораторное заключение.</p><p><b>Важно:</b> проводимость показывает общее количество подвижных ионов, но не сообщает, какие именно соли присутствуют.</p></div>
+        <div class="lab-widget">
+          <label for="conductivity">Электропроводность образца</label>
+          <div class="field-row"><input id="conductivity" type="number" min="0" step="1" value="500" inputmode="decimal" aria-describedby="unit-help"><span class="unit">мкСм/см</span></div>
+          <div class="result" id="result" aria-live="polite"><strong id="result-title">Умеренная проводимость</strong><p id="result-text">Возможны растворённые соли. Сравните с чистой контрольной пробой и уточните состав.</p></div>
+          <p class="hint" id="unit-help">Пороги условные и приведены только для учебной модели. Реальные нормы зависят от назначения воды, температуры и методики измерения.</p>
+        </div>
+      </section>
+
+      <section id="clean">
+        <div class="section-head"><div><div class="tag">02 / Очистка</div><h2>Метод зависит от загрязнителя</h2></div><p>Сначала определяют состав и концентрацию, затем проводят обработку и проверяют результат повторным анализом.</p></div>
+        <div class="grid methods">
+          <article class="card method"><div class="icon" aria-hidden="true">◉</div><h3>Ионный обмен</h3><p>Специальная смола задерживает одни ионы и обменивает их на другие. Применяется, например, для снижения жёсткости воды.</p><small>Вода · точечная очистка</small></article>
+          <article class="card method"><div class="icon" aria-hidden="true">▤</div><h3>Мембранная фильтрация</h3><p>Обратный осмос удаляет значительную часть растворённых солей. Нужны подходящая мембрана и безопасный сбор концентрата.</p><small>Вода · широкий спектр солей</small></article>
+          <article class="card method"><div class="icon" aria-hidden="true">♧</div><h3>Очистка почвы</h3><p>Возможны промывка с улавливанием стока, выемка загрязнённого грунта или растения-гипераккумуляторы для отдельных металлов.</p><small>Почва · требуется контроль стока</small></article>
+        </div>
+      </section>
+
+      <aside class="note"><div class="icon" aria-hidden="true">ⓘ</div><p><b>Безопасность и ограничения.</b> Не пробуйте неизвестные образцы на вкус и не сливайте промывные растворы в почву или водоём. Загрязнённый концентрат и собранную биомассу нужно утилизировать по правилам. Высокая электропроводность сама по себе не доказывает опасность: важны состав и назначение воды.</p></aside>
+
+      <section class="proposal" aria-labelledby="proposal-title">
+        <div class="tag">Краткий план проекта</div><h2 id="proposal-title">Что можно проверить в исследовании</h2>
+        <div class="proposal-grid">
+          <div class="proposal-item"><b>Цель</b><span>Разработать схему обнаружения и снижения содержания ионных загрязнителей.</span></div>
+          <div class="proposal-item"><b>Гипотеза</b><span>Сочетание измерения проводимости и анализа конкретных ионов поможет точнее выбрать очистку.</span></div>
+          <div class="proposal-item"><b>Результат</b><span>Сравнение проб до и после обработки по одному и тому же набору показателей.</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap"><span>ЭКО·ЛАБ · учебная концепция</span><span>Данные интерактивной модели не заменяют лабораторный анализ.</span></footer>
+  <script>
+    const input = document.querySelector('#conductivity');
+    const title = document.querySelector('#result-title');
+    const text = document.querySelector('#result-text');
+    const box = document.querySelector('#result');
+    function updateEstimate() {
+      const value = Number(input.value);
+      if (input.value === '' || !Number.isFinite(value) || value < 0) {
+        title.textContent = 'Введите корректное значение';
+        text.textContent = 'Укажите число не меньше нуля.';
+        box.style.borderLeftColor = '#a94b42';
+      } else if (value < 250) {
+        title.textContent = 'Низкая проводимость';
+        text.textContent = 'В этой условной модели общая концентрация подвижных ионов невелика. Для вывода сравните с контрольной пробой.';
+        box.style.borderLeftColor = '#5a9c71';
+      } else if (value < 1000) {
+        title.textContent = 'Умеренная проводимость';
+        text.textContent = 'Возможны растворённые соли. Сравните с чистой контрольной пробой и уточните состав.';
+        box.style.borderLeftColor = '#c68c32';
+      } else {
+        title.textContent = 'Повышенная проводимость';
+        text.textContent = 'Стоит проверить образец на конкретные ионы и обратиться к лабораторному анализу.';
+        box.style.borderLeftColor = '#a94b42';
+      }
+    }
+    input.addEventListener('input', updateEstimate);
+  </script>
+</body>
+</html>
